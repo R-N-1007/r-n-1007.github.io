@@ -1,0 +1,12 @@
+:root { color-scheme: light dark; }
+body {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow-wrap: break-word;
+}
+h1, h2 { line-height: 1.25; }
+h2 { margin-top: 2rem; font-size: 1.2rem; }
+code { font-size: 0.9em; }
+footer { margin-top: 3rem; border-top: 1px solid #8886; font-size: 0.9rem; }

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy - JARVIS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <p><a href="index.html">JARVIS home</a></p>
+    <h1>JARVIS privacy policy</h1>
+    <p>Effective date: December 20, 2026</p>
+    <p>JARVIS is a personal voice assistant run by its owner, on their own Mac, for their own Google account. This policy explains how its Gmail connector handles Gmail data.</p>
+
+    <h2>Access to Gmail</h2>
+    <p>The connector requests one Google OAuth scope, <code>https://www.googleapis.com/auth/gmail.readonly</code>, and refuses to use a token that carries any other. It can search messages, read them and list labels. It <strong>cannot send, change or delete mail</strong>.</p>
+    <p>When asked, it retrieves:</p>
+    <ul>
+      <li>for a search: each matching message's ID, sender, subject, date and a short preview;</li>
+      <li>for reading a message: its sender, recipients, subject, date, text and attachment names (attachments are not opened);</li>
+      <li>for labels: their IDs, names and types.</li>
+    </ul>
+
+    <h2>Access token</h2>
+    <p>The token that grants access to Gmail is stored only on the user's Mac, in a file readable by the user's macOS account. It is sent only to Google, to obtain and use access. The developer runs no server, and receives neither the token nor any Gmail data through one.</p>
+
+    <h2>What leaves the Mac</h2>
+    <p>The connector runs on the Mac, but answering a question sends data to other companies:</p>
+    <ul>
+      <li><strong>Anthropic (Claude):</strong> the Gmail content that is requested is processed by Anthropic's Claude to answer the user.</li>
+      <li><strong>Fish Audio:</strong> spoken answers are sent as text to Fish Audio for speech synthesis. An answer can include content from email, such as names, subjects or passages from messages.</li>
+    </ul>
+    <p>Each company handles what it receives under its own terms and privacy policy (<a href="https://www.anthropic.com/legal/privacy">Anthropic</a>, <a href="https://fish.audio/privacy/">Fish Audio</a>). If the user asks JARVIS to do something further with information from an email using another service, the details needed for that request go to that service.</p>
+
+    <h2>What is kept on the Mac</h2>
+    <p>The connector itself does not save email to disk. The assistant around it does keep records, and these can contain email content:</p>
+    <ul>
+      <li><strong>Session transcripts.</strong> Claude Code, which runs the assistant, saves conversation transcripts on the Mac. These include the email content the connector returned and the answers given. Claude Code's cleanup setting controls how long they are kept (30 days by default).</li>
+      <li><strong>Server log.</strong> It records what the user said and the beginning of each answer, which may quote or summarize email. When JARVIS is started with its start script, the previous log is overwritten.</li>
+      <li><strong>Journal.</strong> JARVIS writes short handover notes between sessions. A note may summarize email that was discussed. Notes are kept until the user deletes them.</li>
+      <li><strong>Memory and other items.</strong> JARVIS has long-term memory notes, a to-do list and an activity history. It is designed to refuse to save a memory note in a session that has read email, but information from an email could still end up in these records, for example by way of a journal note or a later request from the user. They are kept until deleted or trimmed.</li>
+    </ul>
+    <p>The user can delete any of these files at any time.</p>
+
+    <h2>How data is used</h2>
+    <p>Gmail data is used only to answer the user's requests in JARVIS. The developer:</p>
+    <ul>
+      <li>does not sell it;</li>
+      <li>does not use it for advertising;</li>
+      <li>does not use it to train AI or machine learning models.</li>
+    </ul>
+
+    <h2>Google API Services User Data Policy</h2>
+    <p>JARVIS's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+    <h2>Revoking access and deleting data</h2>
+    <ol>
+      <li>Remove the app's access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+      <li>Delete the token file, <code>token.json</code>, in the <code>gmail</code> folder of the JARVIS data folder (by default <code>data/gmail/token.json</code>).</li>
+      <li>To remove retained content too, delete the server log, the journal and memory notes, any related to-do or activity entries, and the Claude Code session transcripts for JARVIS (under <code>~/.claude/projects/</code>).</li>
+    </ol>
+    <p>Deleting files on the Mac does not delete data already sent to Anthropic or Fish Audio; their retention policies apply.</p>
+
+    <h2>Changes</h2>
+    <p>Changes to this policy will be posted on this page with a new effective date.</p>
+  </main>
+  <footer>
+    <p>Contact: <a href="https://github.com/R-N-1007">github.com/R-N-1007</a></p>
+  </footer>
+</body>
+</html>
